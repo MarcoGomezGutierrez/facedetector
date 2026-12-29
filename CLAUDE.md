@@ -1,12 +1,17 @@
 # FaceDetector
 
-Face library for Rollkeeper. C# on .NET 10, no packages, no network. Read `README.md` first.
+Open source face library (MIT), for any project. C# on .NET 10, no packages, no network. Read `README.md` first.
 
 - `src/WindowsModel.cs` runs a model with Windows.AI.MachineLearning through raw COM. `FaceEngine` finds and describes faces,
   `Grouping` clusters, `PeopleBook` holds people and what was validated, `Vault` encrypts.
 - `models` is a separate assembly because it is large and rarely changes.
 - `tests` is one console program. People are random points with noise. **Never add photos, faces or names of real people.**
-- `build.ps1` tests and copies the result to `..\Rollkeeper\lib`. Rollkeeper only uses that copy.
+- `build.ps1` tests and leaves `artifacts\FaceDetector.zip` and its SHA-256. `-To <folder>` also copies the library to another project.
+
+Releases:
+- Set the same `<Version>` in both projects, commit, push, run `build.ps1` and publish a `v1.2.0` release with `FaceDetector.zip` and its SHA-256 in the notes.
+- The file is always called `FaceDetector.zip`: the `releases/latest/download/` address depends on it.
+- Projects fix a version by its hash, so a published version is never changed or deleted: publish a new one.
 
 Rules:
 - What the person validated, rejected or separated is never changed by `Group`. Suggest, never decide.

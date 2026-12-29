@@ -1,21 +1,24 @@
 <#
-Prueba FaceDetector y copia la version compilada a la carpeta lib de Rollkeeper.
-Los modelos solo se copian si han cambiado, porque pesan mucho.
+Compila y prueba FaceDetector, y deja en artifacts\ lo que se publica: FaceDetector.zip y su huella.
+El nombre del zip no lleva la version, para que la direccion de la ultima sea siempre la misma.
+Con -To, copia ademas la libreria a la carpeta de otro proyecto.
 #>
-param([string]$To = "$PSScriptRoot\..\Rollkeeper\lib")
+param([string]$To)
 $ErrorActionPreference = 'Stop'
 dotnet build "$PSScriptRoot\tests" -c Release
 if ($LASTEXITCODE) { throw 'No compila' }
 & "$PSScriptRoot\tests\bin\Release\net10.0-windows\FaceDetector.Tests.exe"
 if ($LASTEXITCODE) { throw 'Hay pruebas que fallan' }
-New-Item -ItemType Directory -Force $To | Out-Null
+
 $from = "$PSScriptRoot\src\bin\Release\net10.0-windows"
-Copy-Item "$from\FaceDetector.dll", "$from\FaceDetector.xml", "$PSScriptRoot\THIRD-PARTY-NOTICES.md" $To
-Copy-Item "$PSScriptRoot\LICENSE.md" "$To\FACEDETECTOR-LICENSE.md"
-$sum = (Get-ChildItem "$PSScriptRoot\models\*.onnx" | Sort-Object Name | Get-FileHash -Algorithm SHA256).Hash -join "`n"
-$mark = "$To\FaceDetector.Models.sha256"
-if (!(Test-Path "$To\FaceDetector.Models.dll") -or !(Test-Path $mark) -or [IO.File]::ReadAllText($mark) -ne $sum) {
-    Copy-Item "$from\FaceDetector.Models.dll" $To
-    [IO.File]::WriteAllText($mark, $sum)
+$out = "$PSScriptRoot\artifacts"
+if (Test-Path $out) { Remove-Item $out -Recurse -Force }
+New-Item -ItemType Directory "$out\files" | Out-Null
+Copy-Item "$from\FaceDetector.dll", "$from\FaceDetector.Models.dll", "$from\FaceDetector.xml", "$PSScriptRoot\THIRD-PARTY-NOTICES.md" "$out\files"
+Copy-Item "$PSScriptRoot\LICENSE.md" "$out\files\FACEDETECTOR-LICENSE.md"
+Compress-Archive "$out\files\*" "$out\FaceDetector.zip"
+if ($To) {
+    New-Item -ItemType Directory -Force $To | Out-Null
+    Copy-Item "$out\files\*" $To -Force
 }
-Get-ChildItem $To | ForEach-Object { '{0}  {1:0.0} MB' -f $_.Name, ($_.Length / 1MB) }
+'{0}  FaceDetector.zip' -f (Get-FileHash "$out\FaceDetector.zip" -Algorithm SHA256).Hash.ToLower()

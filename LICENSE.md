@@ -1,14 +1,21 @@
-# FaceDetector licence
+MIT License
 
-Copyright (c) 2026 the author of FaceDetector (https://github.com/MarcoGomezGutierrez/facedetector). All rights reserved.
+Copyright (c) 2026 Marco Gómez Gutiérrez
 
-The source code of FaceDetector is proprietary. No permission is given to copy, change, distribute or sell it without
-written permission from the author.
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-The author uses it in Rollkeeper and may distribute and sell the compiled library as part of that app.
-The people who receive Rollkeeper may use the library only as part of the app.
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-FaceDetector includes models made by others. They keep their own licences, which allow commercial use and are
-reproduced in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). This licence does not limit the rights they give.
-
-The library is provided "as is", without warranty of any kind.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

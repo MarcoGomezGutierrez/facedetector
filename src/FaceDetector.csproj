@@ -9,6 +9,7 @@
     <NoWarn>$(NoWarn);CS1591;CS1573</NoWarn>
     <DebugType>none</DebugType>
     <Version>1.0.0</Version>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <Description>Finds faces in photos and groups them by person, on this computer and with no connection.</Description>
   </PropertyGroup>
   <ItemGroup>

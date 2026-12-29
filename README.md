@@ -1,7 +1,7 @@
 # FaceDetector
 
 Finds faces in photos and groups them by person. It runs on the computer where the photos are: no account, no server
-and no connection. A .NET 10 library for Windows with no packages, made for Rollkeeper, a desktop app that keeps photos tidy.
+and no connection. A .NET 10 library for Windows with no packages. Open source, for any project.
 
 - **Finds** the faces in a photo and measures size, angle, sharpness and light.
 - **Describes** each face with 512 bytes that look alike in two photos of the same person.
@@ -9,6 +9,28 @@ and no connection. A .NET 10 library for Windows with no packages, made for Roll
 - **Remembers** what the person says: names, validated faces, "this isn't Ana", "these are two different people", profile photo.
 - **Suggests** who may be the same person at another age. It never joins two people without being told.
 - **Protects** what it stores: encrypted with AES-256-GCM and a key only the same Windows account can open. No images are stored.
+
+## Download
+
+Every version is a `FaceDetector.zip` in [Releases](https://github.com/MarcoGomezGutierrez/facedetector/releases), with the library, its documentation and its licences.
+
+```powershell
+# The latest version
+Invoke-WebRequest https://github.com/MarcoGomezGutierrez/facedetector/releases/latest/download/FaceDetector.zip -OutFile FaceDetector.zip
+# One version, always the same
+Invoke-WebRequest https://github.com/MarcoGomezGutierrez/facedetector/releases/download/v1.0.0/FaceDetector.zip -OutFile FaceDetector.zip
+```
+
+Unzip it in a folder such as `lib` and add it to a project for `net10.0-windows`:
+
+```xml
+<ItemGroup>
+  <Reference Include="FaceDetector" HintPath="lib\FaceDetector.dll" />
+  <Reference Include="FaceDetector.Models" HintPath="lib\FaceDetector.Models.dll" />
+</ItemGroup>
+```
+
+An app should name the version it uses and check the SHA-256 published with it, and move to a new one after testing it.
 
 ## Use
 
@@ -26,7 +48,7 @@ The photo key is chosen by the app. Use something that depends on the content, s
 ## Build
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File build.ps1   # builds, tests and copies the library to ..\Rollkeeper\lib
+powershell -ExecutionPolicy Bypass -File build.ps1   # builds, tests and leaves FaceDetector.zip in artifacts\
 ```
 
 `models/face-print.onnx` comes from the original with `node tools/shrink.mjs original.onnx models/face-print.onnx`: 66 MB instead of 261,
@@ -40,5 +62,6 @@ with a likeness of at least 0.9994 between both on 766 real faces.
 
 ## Licence
 
-The code is proprietary: see [LICENSE.md](LICENSE.md). The models have their own licences, which allow commercial use:
-see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+[MIT](LICENSE.md): use it, change it and include it in any project, also a commercial one, keeping its notice.
+The models have their own licences, which allow commercial use too: see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+An app that includes FaceDetector must carry both files.
