@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Los modelos van aparte: pesan mucho y casi nunca cambian. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Deterministic>true</Deterministic>
+    <DebugType>none</DebugType>
+    <Version>1.0.0</Version>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="face-finder.onnx" LogicalName="face-finder" />
+    <EmbeddedResource Include="face-print.onnx" LogicalName="face-print" />
+  </ItemGroup>
+</Project>

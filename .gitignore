@@ -1,0 +1,11 @@
+bin/
+obj/
+.vs/
+.vscode/
+*.user
+# Nunca se guardan caras ni fotos en el proyecto
+*.jpg
+*.jpeg
+*.png
+*.heic
+*.bin

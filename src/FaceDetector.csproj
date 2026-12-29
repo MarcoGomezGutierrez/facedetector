@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591;CS1573</NoWarn>
+    <DebugType>none</DebugType>
+    <Version>1.0.0</Version>
+    <Description>Finds faces in photos and groups them by person, on this computer and with no connection.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="..\THIRD-PARTY-NOTICES.md" LogicalName="notices" />
+    <ProjectReference Include="..\models\FaceDetector.Models.csproj" />
+    <InternalsVisibleTo Include="FaceDetector.Tests" />
+  </ItemGroup>
+</Project>

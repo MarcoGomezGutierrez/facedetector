@@ -1,0 +1,3 @@
+# Mismos bytes en cualquier equipo: los avisos van dentro de la libreria
+* text=auto eol=lf
+*.onnx binary
