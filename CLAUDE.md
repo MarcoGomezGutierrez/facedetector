@@ -9,7 +9,8 @@ Open source face library (MIT), for any project. C# on .NET 10, no packages, no 
 - `build.ps1` tests and leaves `artifacts\FaceDetector.zip` and its SHA-256. `-To <folder>` also copies the library to another project.
 
 Releases:
-- Set the same `<Version>` in both projects, commit, push, run `build.ps1` and publish a `v1.2.0` release with `FaceDetector.zip` and its SHA-256 in the notes.
+- Set the same `<Version>` in both projects, commit, push and run `build.ps1`.
+- Publish a `v1.2.0` release with `FaceDetector.zip`. Its notes are always `RELEASE.md` with `{VERSION}`, `{HASH}` and `{CHANGES}` filled in: whoever opens a version must find there how to download, check and use it. Try its steps first.
 - The file is always called `FaceDetector.zip`: the `releases/latest/download/` address depends on it.
 - Projects fix a version by its hash, so a published version is never changed or deleted: publish a new one.
 
